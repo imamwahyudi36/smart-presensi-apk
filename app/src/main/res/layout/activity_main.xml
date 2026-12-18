@@ -44,7 +44,7 @@
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:contentDescription="Logo"
-            android:src="@mipmap/ic_launcher" />
+            android:src="@drawable/school_logo" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -115,10 +115,10 @@
                 android:paddingBottom="32dp">
 
                 <ImageView
-                    android:layout_width="76dp"
-                    android:layout_height="76dp"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
                     android:contentDescription="Smart Presensi"
-                    android:src="@mipmap/ic_launcher" />
+                    android:src="@drawable/school_logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
