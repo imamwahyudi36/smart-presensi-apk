@@ -1,0 +1,41 @@
+name: Build Smart Presensi APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    name: Build Universal APK (Gratis)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Smart Presensi APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Siapkan Nama File APK
+        run: |
+          mkdir -p release-apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-apk/SmartPresensi-Universal.apk
+
+      - name: Upload APK Siap Instal
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartPresensi-Universal-APK
+          path: release-apk/SmartPresensi-Universal.apk
+          retention-days: 90
