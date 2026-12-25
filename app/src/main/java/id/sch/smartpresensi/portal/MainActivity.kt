@@ -234,7 +234,9 @@ class MainActivity : AppCompatActivity() {
             builtInZoomControls = false
             displayZoomControls = false
             cacheMode = WebSettings.LOAD_DEFAULT
+            mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         }
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
 
         webView.addJavascriptInterface(DownloadBridge(), "AndroidBridge")
 
@@ -249,6 +251,14 @@ class MainActivity : AppCompatActivity() {
                 errorLayout.visibility = View.GONE
                 if (setupLayout.visibility != View.VISIBLE) {
                     webContainer.visibility = View.VISIBLE
+                }
+            }
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                try {
+                    CookieManager.getInstance().flush()
+                } catch (_: Exception) {
                 }
             }
 
@@ -528,10 +538,17 @@ class MainActivity : AppCompatActivity() {
                 mime.contains("png") -> "png"
                 mime.contains("jpeg") || mime.contains("jpg") -> "jpg"
                 mime.contains("pdf") -> "pdf"
+                mime.contains("spreadsheetml") -> "xlsx"
+                mime.contains("ms-excel") -> "xls"
                 mime.contains("json") -> "json"
+                mime.contains("zip") -> "zip"
                 else -> "bin"
             }
-            val cleanName = if (rawFileName.contains(".")) rawFileName else "SmartPresensi_${System.currentTimeMillis()}.$ext"
+            val cleanName = if (rawFileName.contains(".") && !rawFileName.endsWith(".bin", ignoreCase = true)) {
+                rawFileName
+            } else {
+                "SmartPresensi_${System.currentTimeMillis()}.$ext"
+            }
             val bytes = Base64.decode(dataUrl.substring(commaIdx + 1), Base64.DEFAULT)
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -580,7 +597,7 @@ class MainActivity : AppCompatActivity() {
                     return
                 }
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Smart Presensi")
+                    .setTitle("Smart Presensi Sekolah")
                     .setMessage("Keluar dari aplikasi atau ganti link Portal sekolah?")
                     .setPositiveButton("Keluar") { _, _ -> finish() }
                     .setNeutralButton("Ganti Link") { _, _ -> showSetupScreen() }
@@ -588,6 +605,22 @@ class MainActivity : AppCompatActivity() {
                     .show()
             }
         })
+    }
+
+    override fun onPause() {
+        super.onPause()
+        try {
+            CookieManager.getInstance().flush()
+        } catch (_: Exception) {
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        try {
+            CookieManager.getInstance().flush()
+        } catch (_: Exception) {
+        }
     }
 
     private fun normalizePortalUrl(raw: String): String? {

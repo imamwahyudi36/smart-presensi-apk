@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="theme_green">#1B3527</color>
-    <color name="theme_green_dark">#112319</color>
-    <color name="theme_gold">#C49A3E</color>
-    <color name="theme_cream">#F5F2EC</color>
+    <color name="brand_azure">#1D6BF3</color>
+    <color name="brand_azure_dark">#1552C8</color>
+    <color name="brand_navy">#0F2342</color>
+    <color name="brand_ice">#EAF2FB</color>
+    <color name="theme_green">#1D6BF3</color>
+    <color name="theme_green_dark">#1552C8</color>
+    <color name="theme_gold">#0F2342</color>
+    <color name="theme_cream">#EAF2FB</color>
     <color name="white">#FFFFFF</color>
     <color name="text_dark">#1E293B</color>
     <color name="text_muted">#64748B</color>

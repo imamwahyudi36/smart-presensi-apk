@@ -25,7 +25,7 @@
             android:layout_gravity="top"
             android:max="100"
             android:progressDrawable="@android:drawable/progress_horizontal"
-            android:progressTint="@color/theme_gold"
+            android:progressTint="@color/brand_azure"
             android:visibility="gone" />
     </FrameLayout>
 
@@ -70,12 +70,12 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="20dp"
-            android:backgroundTint="@color/theme_green"
+            android:backgroundTint="@color/brand_azure"
             android:text="Coba Muat Ulang"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textStyle="bold"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="14dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnChangeUrlFromError"
@@ -85,10 +85,10 @@
             android:layout_marginTop="8dp"
             android:text="Ganti Link Portal Sekolah"
             android:textAllCaps="false"
-            android:textColor="@color/theme_green"
+            android:textColor="@color/brand_azure"
             android:textStyle="bold"
-            app:cornerRadius="12dp"
-            app:strokeColor="@color/theme_green" />
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/brand_azure" />
     </LinearLayout>
 
     <!-- LAYAR SETUP PERTAMA KALI (UNIVERSAL UNTUK SEMUA SEKOLAH) -->
@@ -107,7 +107,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/theme_green"
+                android:background="@color/brand_azure"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="24dp"
@@ -117,14 +117,14 @@
                 <ImageView
                     android:layout_width="84dp"
                     android:layout_height="84dp"
-                    android:contentDescription="Smart Presensi"
+                    android:contentDescription="Smart Presensi Sekolah"
                     android:src="@drawable/school_logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="SMART PRESENSI"
+                    android:text="SMART PRESENSI SEKOLAH"
                     android:textColor="@color/white"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -134,8 +134,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Hubungkan aplikasi ini ke Portal Sekolah Anda cukup sekali saja"
-                    android:textColor="#D1FAE5"
+                    android:text="Universal untuk Guru &amp; Wali Murid — hubungkan Portal Sekolah Anda cukup 1 kali"
+                    android:textColor="#DBEAFE"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -161,13 +161,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="10dp"
-                    android:backgroundTint="@color/theme_green"
+                    android:backgroundTint="@color/brand_azure"
                     android:text="Scan QR Code Portal Sekolah"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    app:cornerRadius="12dp" />
+                    app:cornerRadius="14dp" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -204,13 +204,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_marginTop="12dp"
-                    android:backgroundTint="@color/theme_gold"
+                    android:backgroundTint="@color/brand_navy"
                     android:text="Simpan &amp; Buka Portal"
                     android:textAllCaps="false"
-                    android:textColor="#112319"
+                    android:textColor="@color/white"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    app:cornerRadius="12dp" />
+                    app:cornerRadius="14dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBackToWeb"
